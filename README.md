@@ -159,6 +159,13 @@ Each image entity exposes:
 | `photo_page_url`     | Link to the photo's Unsplash page                            |
 | `image_url`          | Direct CDN URL — `regular` size (~1080px wide)               |
 | `image_url_full`     | Direct CDN URL — `full` size (original upload, often large)  |
+| `location`           | Location name as tagged by the photographer (e.g. "Reykjavík, Iceland") |
+| `location_city`      | City of the photo's location                                 |
+| `location_country`   | Country of the photo's location                              |
+| `latitude`           | Latitude of the photo's location                             |
+| `longitude`          | Longitude of the photo's location                            |
+
+The location attributes are `null` when the photographer didn't tag a location, which is common. Because the coordinates use the standard `latitude`/`longitude` attribute names, photos with a location appear on Home Assistant's map dashboard; hide the entity from the map if you don't want that.
 
 ## Attribution requirements
 

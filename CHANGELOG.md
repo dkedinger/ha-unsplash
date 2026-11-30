@@ -5,6 +5,12 @@ All notable changes to this project are documented here. This project follows
 
 ## [Unreleased]
 
+### Added
+- Photo location exposed as state attributes: `location`, `location_city`,
+  `location_country`, `latitude`, `longitude`. Each is `null` when the
+  photographer didn't tag a location. The coordinates use the standard names,
+  so tagged photos appear on Home Assistant's map dashboard.
+
 ## [0.3.0] - 2026-09-06
 
 ### Fixed
