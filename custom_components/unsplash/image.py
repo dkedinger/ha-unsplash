@@ -17,6 +17,11 @@ from .const import (
     ATTR_DESCRIPTION,
     ATTR_IMAGE_URL,
     ATTR_IMAGE_URL_FULL,
+    ATTR_LOCATION,
+    ATTR_LOCATION_CITY,
+    ATTR_LOCATION_COUNTRY,
+    ATTR_LOCATION_LATITUDE,
+    ATTR_LOCATION_LONGITUDE,
     ATTR_PHOTO_PAGE_URL,
     ATTR_PHOTOGRAPHER,
     ATTR_PHOTOGRAPHER_URL,
@@ -109,6 +114,10 @@ class UnsplashCollectionImage(
         user_links = user.get("links") or {}
         urls = photo.get("urls") or {}
         links = photo.get("links") or {}
+        # Unsplash always sends a `location` object, but every field in it is
+        # null unless the photographer tagged one — so these are often None.
+        location = photo.get("location") or {}
+        position = location.get("position") or {}
         return {
             ATTR_COLLECTION_ID: self.coordinator.collection_id,
             ATTR_COLLECTION_NAME: self.coordinator.collection_name,
@@ -120,4 +129,9 @@ class UnsplashCollectionImage(
             ATTR_PHOTO_PAGE_URL: links.get("html"),
             ATTR_IMAGE_URL: urls.get("regular"),
             ATTR_IMAGE_URL_FULL: urls.get("full"),
+            ATTR_LOCATION: location.get("name"),
+            ATTR_LOCATION_CITY: location.get("city"),
+            ATTR_LOCATION_COUNTRY: location.get("country"),
+            ATTR_LOCATION_LATITUDE: position.get("latitude"),
+            ATTR_LOCATION_LONGITUDE: position.get("longitude"),
         }
